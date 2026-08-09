@@ -1,0 +1,10 @@
+name: UHCPlugin
+version: '1.0-SNAPSHOT'
+main: me.tottle.uhc.UHCPlugin
+api-version: '1.21'
+
+commands:
+  revive:
+    description: Temporarily revive yourself for testing
+  history:
+    description: View player history

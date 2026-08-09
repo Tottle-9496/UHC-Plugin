@@ -1,0 +1,21 @@
+settings:
+  restricted-radius-chunks: 5
+
+dead-player:
+  chunk-radius: 3
+
+messages:
+  prefix: "&8[&cUHC&8] "
+
+death:
+  title: "&c%player% Died"
+  subtitle: "&7%cause% &8| &f%coordinates%"
+  chat: "&c%player% &7died from &f%cause% &7at &f%coordinates%"
+
+welcome:
+  title: "&6Welcome!"
+  subtitle: "&7Good luck surviving."
+
+history:
+  title: "&8Player History"
+
