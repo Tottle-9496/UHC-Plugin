@@ -47,9 +47,11 @@ public class DeadMovementListener implements Listener {
         // DEBUG: show the chunk containing the head
         player.sendActionBar(
                 "§eHead: §f"
-                        + center.getChunk().getX()
+                        + center.getBlockX()
                         + ", "
-                        + center.getChunk().getZ()
+                        + center.getBlockY()
+                        + ", "
+                        + center.getBlockZ()
         );
 
         int radius = plugin.getConfig().getInt(

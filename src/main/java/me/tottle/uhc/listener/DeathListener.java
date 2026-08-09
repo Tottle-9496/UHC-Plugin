@@ -15,6 +15,8 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.event.player.PlayerRespawnEvent;
+import java.util.Random;
 
 
 import java.time.LocalDateTime;
@@ -156,6 +158,63 @@ public class DeathListener implements Listener {
 
         // Prevent the head from despawning
         droppedHead.setUnlimitedLifetime(true);
+        deadPlayer.setHeadLocation(droppedHead.getLocation().clone());
+    }
+    @EventHandler
+    public void onPlayerRespawn(PlayerRespawnEvent event) {
+
+        Player player = event.getPlayer();
+
+        DeadPlayer deadPlayer =
+                plugin.getDeadPlayerManager()
+                        .getDeadPlayer(player.getUniqueId());
+
+        if (deadPlayer == null) {
+            return;
+        }
+
+        Location headLocation = deadPlayer.getHeadLocation();
+
+        if (headLocation == null) {
+            return;
+        }
+
+        // 3 chunks = 48 blocks
+        int radius = 48;
+
+        Random random = new Random();
+
+        double angle = random.nextDouble() * Math.PI * 2;
+        double distance = Math.sqrt(random.nextDouble()) * radius;
+
+        double x = headLocation.getX()
+                + Math.cos(angle) * distance;
+
+        double z = headLocation.getZ()
+                + Math.sin(angle) * distance;
+
+        Location spawnLocation =
+                new Location(
+                        headLocation.getWorld(),
+                        x,
+                        headLocation.getY(),
+                        z
+                );
+
+        // Find the highest safe block
+        int highestY =
+                headLocation.getWorld()
+                        .getHighestBlockYAt(
+                                spawnLocation.getBlockX(),
+                                spawnLocation.getBlockZ()
+                        );
+
+        spawnLocation.setY(highestY + 1);
+
+        spawnLocation.setYaw(player.getLocation().getYaw());
+        spawnLocation.setPitch(player.getLocation().getPitch());
+
+        event.setRespawnLocation(spawnLocation);
     }
 
     private String getDeathCause(Player player) {

@@ -279,28 +279,6 @@ public class HistoryListener implements Listener {
                             + data.getName()
             );
 
-            meta.setLore(List.of(
-                    ChatColor.GRAY
-                            + "Join Number: "
-                            + ChatColor.WHITE
-                            + data.getJoinNumber(),
-
-                    ChatColor.GRAY
-                            + "Joined: "
-                            + ChatColor.WHITE
-                            + data.getJoinDate()
-                            .format(formatter),
-
-                    ChatColor.GRAY
-                            + "Death: "
-                            + ChatColor.WHITE
-                            + (
-                            data.getDeathDate() == null
-                                    ? "Alive"
-                                    : data.getDeathDate()
-                                    .format(formatter)
-                    )
-            ));
 
             // Store UUID on the GUI item
             meta.getPersistentDataContainer().set(
