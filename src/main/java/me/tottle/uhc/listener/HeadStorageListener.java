@@ -15,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.Material;
 
+
 import java.util.UUID;
 
 public class HeadStorageListener implements Listener {
@@ -66,6 +67,7 @@ public class HeadStorageListener implements Listener {
         }
     }
 
+
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent event) {
 
@@ -105,17 +107,6 @@ public class HeadStorageListener implements Listener {
             event.setCancelled(true);
         }
     }
-    @EventHandler
-    public void onBlockPlace(BlockPlaceEvent event) {
-
-        ItemStack item = event.getItemInHand();
-
-        if (!isDeadPlayerHead(item)) {
-            return;
-        }
-
-        event.setCancelled(true);
-    }
 
     private void updateChestHeads(Inventory inventory) {
 
@@ -145,6 +136,15 @@ public class HeadStorageListener implements Listener {
             deadPlayer.setHeadLocation(
                     chestLocation.clone()
             );
+        }
+    }
+    @EventHandler
+    public void onBlockPlace(BlockPlaceEvent event) {
+
+        ItemStack item = event.getItemInHand();
+
+        if (isDeadPlayerHead(item)) {
+            event.setCancelled(true);
         }
     }
 

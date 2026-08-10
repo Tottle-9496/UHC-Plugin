@@ -179,40 +179,21 @@ public class DeathListener implements Listener {
             return;
         }
 
-        // 3 chunks = 48 blocks
-        int radius = 48;
-
-        Random random = new Random();
-
-        double angle = random.nextDouble() * Math.PI * 2;
-        double distance = Math.sqrt(random.nextDouble()) * radius;
-
-        double x = headLocation.getX()
-                + Math.cos(angle) * distance;
-
-        double z = headLocation.getZ()
-                + Math.sin(angle) * distance;
-
         Location spawnLocation =
-                new Location(
-                        headLocation.getWorld(),
-                        x,
-                        headLocation.getY(),
-                        z
-                );
+                headLocation.clone();
 
-        // Find the highest safe block
-        int highestY =
-                headLocation.getWorld()
-                        .getHighestBlockYAt(
-                                spawnLocation.getBlockX(),
-                                spawnLocation.getBlockZ()
-                        );
+        // Spawn slightly above the head/block
+        spawnLocation.setY(
+                headLocation.getBlockY() + 1
+        );
 
-        spawnLocation.setY(highestY + 1);
+        spawnLocation.setYaw(
+                player.getLocation().getYaw()
+        );
 
-        spawnLocation.setYaw(player.getLocation().getYaw());
-        spawnLocation.setPitch(player.getLocation().getPitch());
+        spawnLocation.setPitch(
+                player.getLocation().getPitch()
+        );
 
         event.setRespawnLocation(spawnLocation);
     }

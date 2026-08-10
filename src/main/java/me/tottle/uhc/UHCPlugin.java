@@ -13,6 +13,7 @@ import me.tottle.uhc.listener.DeadMovementListener;
 import me.tottle.uhc.command.ReviveCommand;
 import me.tottle.uhc.command.HistoryCommand;
 import me.tottle.uhc.listener.HistoryListener;
+import me.tottle.uhc.command.HeadCommand;
 
 
 public final class UHCPlugin extends JavaPlugin {
@@ -74,6 +75,10 @@ public final class UHCPlugin extends JavaPlugin {
 
         getCommand("history").setExecutor(
                 new HistoryCommand(this)
+        );
+
+        getCommand("head").setExecutor(
+                new HeadCommand(this)
         );
 
         getLogger().info("UHCPlugin has been enabled!");

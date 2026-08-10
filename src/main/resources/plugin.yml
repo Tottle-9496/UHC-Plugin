@@ -8,3 +8,6 @@ commands:
     description: Temporarily revive yourself for testing
   history:
     description: View player history
+  head:
+      description: Obtain the head of a dead player
+      usage: /head <player>
